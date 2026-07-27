@@ -1,0 +1,49 @@
+name: reel-to-md
+
+x-reelmd: &reelmd
+  image: ${REELMD_IMAGE:-reel-to-md:local}
+  build:
+    context: .
+  restart: unless-stopped
+  environment:
+    REELMD_DATA_DIR: /data
+    REELMD_OUTPUT_DIR: /output
+    PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+    ROOT_PATH: ${ROOT_PATH:-}
+    TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-127.0.0.1}
+    REELMD_MAX_MEDIA_MB: ${REELMD_MAX_MEDIA_MB:-500}
+    REELMD_MAX_DURATION_SECONDS: ${REELMD_MAX_DURATION_SECONDS:-1800}
+    REELMD_DOWNLOADER_TIMEOUT: ${REELMD_DOWNLOADER_TIMEOUT:-300}
+  volumes:
+    - ./data:/data
+    - ./output:/output
+
+services:
+  web:
+    <<: *reelmd
+    command: ["reelmd", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "${REELMD_BIND:-0.0.0.0}:${REELMD_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://127.0.0.1:8080/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  worker:
+    <<: *reelmd
+    command: ["reelmd", "worker"]
+    depends_on:
+      web:
+        condition: service_healthy
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:

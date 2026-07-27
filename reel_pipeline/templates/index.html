@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Instagram Reel → structured knowledge</p>
+  <h1>Turn a Reel into Markdown.</h1>
+  <p class="lede">Paste one Instagram Reel URL. Reel to MD downloads it, analyzes the audio and visuals, and creates a reusable note.</p>
+  {% if not settings.setup_complete %}
+  <div class="notice">Complete <a href="{{ root_path }}/setup">first-run setup</a> before processing a Reel.</div>
+  {% endif %}
+  <form id="reel-form" class="submit-card">
+    <label for="url">Instagram Reel URL</label>
+    <div class="input-row">
+      <input id="url" name="url" type="url" required placeholder="https://www.instagram.com/reel/..." autocomplete="url">
+      <button type="submit">Create Markdown</button>
+    </div>
+    <p id="form-error" class="error" role="alert"></p>
+    <details>
+      <summary>Advanced</summary>
+      <label for="provider">AI provider</label>
+      <select id="provider" name="provider">
+        <option value="">Default ({{ settings.default_provider }})</option>
+        <option value="gemini">Gemini</option>
+        <option value="openai">OpenAI</option>
+        <option value="ollama">Ollama</option>
+      </select>
+    </details>
+  </form>
+</section>
+
+<section>
+  <div class="section-heading"><h2>Recent jobs</h2><button class="quiet" id="refresh">Refresh</button></div>
+  <div id="jobs" class="jobs">
+    {% for job in jobs %}
+      <article class="job" data-job-id="{{ job.id }}">
+        <div><strong>{{ job.shortcode }}</strong><span class="badge {{ job.status }}">{{ job.status.replace('_', ' ') }}</span></div>
+        <small>{{ job.provider }} · {{ job.created_at }}</small>
+        {% if job.error_message %}<p class="error">{{ job.error_message }}</p>{% endif %}
+        {% if job.output_url %}<a href="{{ root_path }}{{ job.output_url }}">View Markdown</a>{% endif %}
+      </article>
+    {% else %}
+      <p class="empty">No Reel jobs yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.REELMD_ROOT={{ root_path|tojson }};</script>
+<script src="{{ url_for('static', path='app.js') }}" defer></script>
+{% endblock %}

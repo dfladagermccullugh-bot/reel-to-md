@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reel-to-md"
+version = "0.1.0"
+description = "Self-hosted Instagram Reel to structured Markdown pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Reel to MD contributors" }]
+dependencies = [
+  "alembic>=1.14,<2",
+  "fastapi>=0.115,<1",
+  "google-genai>=1.30,<2",
+  "jinja2>=3.1,<4",
+  "openai>=1.60,<3",
+  "pydantic>=2.10,<3",
+  "python-multipart>=0.0.20,<1",
+  "requests>=2.32,<3",
+  "sqlalchemy>=2.0,<3",
+  "uvicorn[standard]>=0.34,<1",
+  "yt-dlp>=2026.7.1",
+  "gallery-dl>=1.30,<2",
+]
+
+[project.optional-dependencies]
+ollama = ["faster-whisper>=1.1,<2"]
+test = ["httpx>=0.28,<1", "pytest>=8.3,<9", "pytest-cov>=6,<7"]
+
+[project.scripts]
+reelmd = "reel_pipeline.app_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["reel_pipeline*"]
+
+[tool.setuptools.package-data]
+reel_pipeline = ["prompts/*.md", "templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

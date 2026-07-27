@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Settings · Reel to MD{% endblock %}
+{% block content %}
+<section class="settings">
+  <p class="eyebrow">First-run setup</p>
+  <h1>Configure Reel to MD</h1>
+  <div class="notice warning">This app has no built-in authentication. Anyone who can reach it can replace these settings.</div>
+  {% if message %}<div class="notice">{{ message }}</div>{% endif %}
+  {% for warning in warnings %}<div class="notice warning">{{ warning }}</div>{% endfor %}
+  <form method="post" enctype="multipart/form-data" class="settings-form">
+    <fieldset>
+      <legend>Default provider</legend>
+      <label>Provider
+        <select name="default_provider">
+          {% for provider in ["gemini", "openai", "ollama"] %}
+          <option value="{{ provider }}" {% if settings.default_provider == provider %}selected{% endif %}>{{ provider|title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Gemini</legend>
+      <label>API key <input type="password" name="gemini_api_key" placeholder="{% if settings.gemini_api_key %}Configured — leave blank to keep{% else %}Required for Gemini{% endif %}"></label>
+      <label>Model <input name="gemini_model" value="{{ settings.gemini_model }}"></label>
+    </fieldset>
+    <fieldset>
+      <legend>OpenAI</legend>
+      <label>API key <input type="password" name="openai_api_key" placeholder="{% if settings.openai_api_key %}Configured — leave blank to keep{% else %}Required for OpenAI{% endif %}"></label>
+      <label>Transcription model <input name="openai_transcription_model" value="{{ settings.openai_transcription_model }}"></label>
+      <label>Analysis model <input name="openai_analysis_model" value="{{ settings.openai_analysis_model }}"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Ollama</legend>
+      <label>Server URL <input name="ollama_url" value="{{ settings.ollama_url }}"></label>
+      <label>Vision model <input name="ollama_model" value="{{ settings.ollama_model }}"></label>
+      <label>Whisper model <input name="whisper_model" value="{{ settings.whisper_model }}"></label>
+      <button type="button" class="quiet" id="test-ollama">Test connection</button>
+      <span class="help" id="ollama-result" aria-live="polite"></span>
+      <p class="help">The default local models require several GB of disk and may be slow without a GPU.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Instagram cookies</legend>
+      <label>cookies.txt <input type="file" name="cookies" accept=".txt,text/plain"></label>
+      <p class="help">{% if settings.cookies_configured %}Cookies are configured. Upload a file to replace them.{% else %}Upload a Netscape-format cookie export for authenticated Reels.{% endif %}</p>
+    </fieldset>
+    <fieldset>
+      <legend>Output</legend>
+      <label>Filename prefix <input name="output_filename_prefix" value="{{ settings.output_filename_prefix }}" placeholder="Optional"></label>
+      <p class="help">Compose writes generated Markdown to <code>/output</code>, mapped to <code>./output</code> on the host.</p>
+    </fieldset>
+    <button type="submit">Save settings</button>
+  </form>
+  <section class="shortcut">
+    <h2>Apple Shortcut</h2>
+    <ol>
+      <li>Create a Shortcut that accepts URLs from the Share Sheet.</li>
+      <li>Add “Get Contents of URL” with method POST and JSON body <code>{"url":"Shortcut Input"}</code>.</li>
+      <li>Use endpoint <code>{{ request.base_url }}api/v1/jobs</code>.</li>
+      <li>Add “Open URLs” using the returned job status URL.</li>
+    </ol>
+  </section>
+</section>
+{% endblock %}

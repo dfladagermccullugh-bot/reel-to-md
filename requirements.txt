@@ -1,0 +1,13 @@
+alembic>=1.14,<2
+fastapi>=0.115,<1
+gallery-dl>=1.30,<2
+google-genai>=1.30,<2
+jinja2>=3.1,<4
+openai>=1.60,<3
+pydantic>=2.10,<3
+python-dotenv>=1.0,<2
+python-multipart>=0.0.20,<1
+requests>=2.32,<3
+sqlalchemy>=2.0,<3
+uvicorn[standard]>=0.34,<1
+yt-dlp>=2026.7.1

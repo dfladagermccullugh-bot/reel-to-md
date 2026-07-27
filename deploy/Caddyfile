@@ -1,0 +1,16 @@
+# Trusted-LAN example
+reelmd.home.arpa {
+    reverse_proxy web:8080
+}
+
+# For internet exposure, add authentication before reverse_proxy, for example
+# with forward_auth to Authelia/Authentik or Caddy's basic_auth directive.
+#
+# Prefixed hosting example (set ROOT_PATH=/reelmd and
+# PUBLIC_BASE_URL=https://home.example/reelmd):
+#
+# home.example {
+#     handle_path /reelmd/* {
+#         reverse_proxy web:8080
+#     }
+# }

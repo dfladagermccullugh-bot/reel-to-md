@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>{% block title %}Reel to MD{% endblock %}</title>
+  <link rel="manifest" href="{{ root_path|default('') }}/manifest.webmanifest">
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
+</head>
+<body>
+  <header class="shell nav">
+    <a class="brand" href="{{ root_path|default('') }}/">Reel to MD</a>
+    <nav><a href="{{ root_path|default('') }}/setup">Settings</a></nav>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer class="shell">Trusted-LAN application. Add authentication at your reverse proxy before internet exposure.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

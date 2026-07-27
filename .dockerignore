@@ -1,0 +1,15 @@
+.env
+.git
+.github
+.reelmd
+.venv
+archive
+data
+errors
+inbox
+manifest.sqlite
+output
+processed
+processing
+__pycache__
+*.pyc
