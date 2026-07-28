@@ -36,17 +36,18 @@ def parse_reel_url(value: str) -> ReelURL:
         if host not in {"instagram.com", "www.instagram.com"}:
             continue
         parts = [part for part in parsed.path.split("/") if part]
-        if len(parts) == 2 and parts[0].lower() in {"reel", "reels"} and _SHORTCODE_RE.fullmatch(parts[1]):
-            candidates.append((candidate, parts[1]))
+        if len(parts) == 2 and parts[0].lower() in {"reel", "reels", "p"} and _SHORTCODE_RE.fullmatch(parts[1]):
+            path_kind = "p" if parts[0].lower() == "p" else "reel"
+            candidates.append((candidate, parts[1], path_kind))
 
-    unique = {shortcode: original for original, shortcode in candidates}
+    unique = {shortcode: (original, path_kind) for original, shortcode, path_kind in candidates}
     if not unique:
         raise ReelURLValidationError("Enter a valid Instagram Reel URL.")
     if len(unique) != 1:
         raise ReelURLValidationError("Submit exactly one Instagram Reel URL.")
-    shortcode, original = next(iter(unique.items()))
+    shortcode, (original, path_kind) = next(iter(unique.items()))
     return ReelURL(
         original=original,
-        canonical=f"https://www.instagram.com/reel/{shortcode}/",
+        canonical=f"https://www.instagram.com/{path_kind}/{shortcode}/",
         shortcode=shortcode,
     )

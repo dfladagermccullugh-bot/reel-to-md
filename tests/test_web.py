@@ -29,7 +29,8 @@ def test_setup_masks_secrets():
         assert "top-secret" not in client.get("/api/v1/setup").text
 
 
-def test_share_target_rejects_non_reel():
+def test_share_target_accepts_instagram_post_permalink():
     with TestClient(app, follow_redirects=False) as client:
         response = client.post("/share", data={"text": "https://www.instagram.com/p/Abc123/"})
         assert response.status_code == 303
+        assert "job=" in response.headers["location"]

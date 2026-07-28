@@ -30,7 +30,7 @@ Local transcription downloads the configured faster-whisper model on first use.
 
 ## Supported input
 
-The web API accepts one `instagram.com/reel/{shortcode}` or `instagram.com/reels/{shortcode}` URL. Tracking parameters and share-sheet text are normalized. Posts, profiles, stories, and non-Instagram URLs are rejected.
+The web API accepts one `instagram.com/reel/{shortcode}`, `instagram.com/reels/{shortcode}`, or `instagram.com/p/{shortcode}` permalink. Instagram sometimes shares Reels using the older `/p/` form, so those links are accepted as candidate Reels. Tracking parameters and share-sheet text are normalized. If a `/p/` link contains only images, it receives the actionable `unsupported_media` status. Profiles, stories, and non-Instagram URLs are rejected.
 
 The legacy/manual file workflow remains available:
 
